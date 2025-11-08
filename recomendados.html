@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recomendados</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <style>
+    #sidebar {
+      position: fixed;
+      top: 0;
+      left: -260px;
+      width: 260px;
+      height: 100%;
+      background-color: #0047ab;
+      color: white;
+      transition: left 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #sidebar.active { left: 0; }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background-color: #003080;
+    }
+    #close-btn { cursor: pointer; font-size: 24px; }
+
+    #sidebar ul {
+      list-style: none;
+      padding: 20px;
+    }
+    #sidebar ul li { margin: 25px 0; }
+    #sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      transition: 0.2s;
+    }
+    #sidebar ul li a:hover { color: #a8c6ff; }
+    #sidebar ul .bottom { margin-top: auto; }
+
+    header {
+      width: 100%;
+    }
+    .top-bar {
+      background-color: #007a33;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+    }
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    #menu-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .logo img { width: 170px; }
+
+    .blue-bar {
+      width: 100%;
+      height: 25px;
+      background-color: #0047ab;
+    }
+
+
+    .uni-list {
+      width: 90%;
+      max-width: 900px;
+      margin: 40px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .uni-card {
+      background-color: #dce6ff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #0033a0;
+      position: relative;
+    }
+    .uni-card input[type="checkbox"] { display: none; }
+    .uni-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 20px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .uni-header:hover { background-color: #c0d0ff; }
+    .uni-header .info { display: flex; align-items: center; gap: 15px; }
+    .uni-header img {
+      width: 60px; height: 60px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #0033a0;
+    }
+    .uni-header h3 { margin: 0; font-size: 20px; color: #0033a0; }
+    .uni-header p { margin: 0; font-size: 14px; color: #0047ab; }
+    .arrow {
+      font-size: 24px;
+      color: #0033a0;
+      transition: transform 0.3s ease;
+    }
+
+    .uni-content {
+      max-height: 0;
+      overflow: hidden;
+      background-color: #f6f8ff;
+      transition: max-height 0.5s ease, padding 0.5s ease;
+      padding: 0 20px;
+    }
+    .uni-card input[type="checkbox"]:checked ~ .uni-content {
+      max-height: 500px;
+      padding: 15px 20px;
+    }
+    .uni-card input[type="checkbox"]:checked + .uni-header .arrow {
+      transform: rotate(180deg);
+    }
+
+    .uni-content a {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: #0033a0;
+      text-decoration: none;
+      font-weight: bold;
+      margin-right: 10px;
+      background-color: #007a33;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    .uni-content ul {
+      list-style: disc;
+      padding-left: 20px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+    .uni-content ul li { margin-bottom: 5px; color: #0047ab; }
+
+    @media (max-width: 768px) {
+      .uni-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .arrow { align-self: flex-end; }
+    }
+
+  </style>
+</head>
+<body>
+  <nav id="sidebar">
+    <div class="sidebar-header">
+      <h3>Menú</h3>
+      <span id="close-btn">&times;</span>
+    </div>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="recomendados.html">Recomendados</a></li>
+      <li><a href="masinformacion.html">Favoritos</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <div class="top-bar">
+      <div class="left">
+        <button id="menu-btn">☰</button>
+        <div class="logo">
+          <img src="logo.png" alt="Logo">
+        </div>
+      </div>
+    </div>
+    <div class="blue-bar"></div>
+  </header>
+
+  <section class="uni-list">
+    <div class="uni-card">
+  <input type="checkbox" id="uni1">
+  <label class="uni-header" for="uni1">
+    <div class="info">
+      <img src="uba.png" alt="UBA">
+      <div>
+        <h3>Universidad de Buenos Aires</h3>
+        <p>Ciudad Autónoma de Buenos Aires</p>
+      </div>
+    </div>
+    <span class="arrow">⬇</span>
+  </label>
+  <div class="uni-content">
+    <a href="https://www.uba.ar/" target="_blank">Visitar sitio oficial</a>
+    <button class="fav-btn" data-nombre="Universidad de Buenos Aires" data-img="uba.png" data-ubicacion="Ciudad Autónoma de Buenos Aires" data-link="https://www.uba.ar/">⭐</button>
+    <ul>
+      <li>Medicina</li>
+      <li>Derecho</li>
+      <li>Ingeniería</li>
+      <li>Psicología</li>
+      <li>Arquitectura</li>
+    </ul>
+  </div>
+    </div>
+
+    <div class="uni-card">
+  <input type="checkbox" id="uni2">
+  <label class="uni-header" for="uni2">
+    <div class="info">
+      <img src="unilaplata.png" alt="UNLP">
+      <div>
+        <h3>Universidad Nacional de La Plata</h3>
+        <p>La Plata, Buenos Aires</p>
+      </div>
+    </div>
+    <span class="arrow">⬇</span>
+  </label>
+  <div class="uni-content">
+    <a href="https://www.unlp.edu.ar/" target="_blank">Visitar sitio oficial</a>
+    <button class="fav-btn" data-nombre="Universidad Nacional de La Plata" data-img="unilaplata.png" data-ubicacion="La Plata, Buenos Aires" data-link="https://www.unlp.edu.ar/">⭐</button>
+    <ul>
+      <li>Ingeniería</li>
+      <li>Arquitectura</li>
+      <li>Medicina</li>
+      <li>Odontología</li>
+      <li>Periodismo</li>
+    </ul>
+  </div>
+    </div>
+
+    <div class="uni-card">
+  <input type="checkbox" id="uni3">
+  <label class="uni-header" for="uni3">
+    <div class="info">
+      <img src="unpa.webp" alt="UNPA">
+      <div>
+        <h3>Universidad Nacional de la Patagonia Austral (UNPA)</h3>
+        <p>Río Gallegos, Santa Cruz</p>
+      </div>
+    </div>
+    <span class="arrow">⬇</span>
+  </label>
+  <div class="uni-content">
+    <a href="https://www.unpa.edu.ar/" target="_blank">Visitar sitio oficial</a>
+    <button class="fav-btn" data-nombre="Universidad Nacional de la Patagonia Austral" data-img="unpa.webp" data-ubicacion="Río Gallegos, Santa Cruz" data-link="https://www.unpa.edu.ar/">⭐</button>
+    <ul>
+      <li>Ingeniería Electromecánica</li>
+      <li>Lic. en Turismo</li>
+      <li>Lic. en Comunicación Social</li>
+      <li>Lic. en Administración</li>
+      <li>Profesorado en Educación</li>
+    </ul>
+  </div>
+    </div>
+
+    <div class="uni-card">
+  <input type="checkbox" id="uni4">
+  <label class="uni-header" for="uni4">
+    <div class="info">
+      <img src="unpsjb.webp" alt="UNPSJB">
+      <div>
+        <h3>Universidad Nacional de la Patagonia San Juan Bosco (UNPSJB)</h3>
+        <p>Comodoro Rivadavia, Chubut</p>
+      </div>
+    </div>
+    <span class="arrow">⬇</span>
+  </label>
+  <div class="uni-content">
+    <a href="https://www.unp.edu.ar/" target="_blank">Visitar sitio oficial</a>
+    <button class="fav-btn" data-nombre="Universidad Nacional de la Patagonia San Juan Bosco" data-img="unpsjb.webp" data-ubicacion="Comodoro Rivadavia, Chubut" data-link="https://www.unp.edu.ar/">⭐</button>
+    <ul>
+      <li>Ingeniería Industrial</li>
+      <li>Geología</li>
+      <li>Contador Público</li>
+      <li>Educación Física</li>
+      <li>Lic. en Enfermería</li>
+    </ul>
+  </div>
+    </div>
+
+    <div class="uni-card">
+  <input type="checkbox" id="uni5">
+  <label class="uni-header" for="uni5">
+    <div class="info">
+      <img src="unc.jpg" alt="UNC">
+      <div>
+        <h3>Universidad Nacional de Córdoba</h3>
+        <p>Córdoba Capital</p>
+      </div>
+    </div>
+    <span class="arrow">⬇</span>
+  </label>
+  <div class="uni-content">
+    <a href="https://www.unc.edu.ar/" target="_blank">Visitar sitio oficial</a>
+    <button class="fav-btn" data-nombre="Universidad Nacional de Córdoba" data-img="unc.jpg" data-ubicacion="Córdoba Capital" data-link="https://www.unc.edu.ar/">⭐</button>
+    <ul>
+      <li>Derecho</li>
+      <li>Arquitectura</li>
+      <li>Medicina</li>
+      <li>Ingeniería Civil</li>
+      <li>Psicología</li>
+    </ul>
+  </div>
+    </div>
+
+    <div class="uni-card">
+  <input type="checkbox" id="uni6">
+  <label class="uni-header" for="uni6">
+    <div class="info">
+      <img src="uncuyo.webp" alt="UNCUYO">
+      <div>
+        <h3>Universidad Nacional de Cuyo</h3>
+        <p>Mendoza Capital</p>
+      </div>
+    </div>
+    <span class="arrow">⬇</span>
+  </label>
+  <div class="uni-content">
+    <a href="https://www.uncuyo.edu.ar/" target="_blank">Visitar sitio oficial</a>
+    <button class="fav-btn" data-nombre="Universidad Nacional de Cuyo" data-img="uncuyo.webp" data-ubicacion="Mendoza Capital" data-link="https://www.uncuyo.edu.ar/">⭐</button>
+    <ul>
+      <li>Derecho</li>
+      <li>Ingeniería Agronómica</li>
+      <li>Economía</li>
+      <li>Educación</li>
+      <li>Artes y Diseño</li>
+    </ul>
+  </div>
+    </div>
+
+    <div class="uni-card">
+  <input type="checkbox" id="uni7">
+  <label class="uni-header" for="uni7">
+    <div class="info">
+      <img src="univercidaddelsur.webp" alt="UNS">
+      <div>
+        <h3>Universidad Nacional del Sur</h3>
+        <p>Bahía Blanca, Buenos Aires</p>
+      </div>
+    </div>
+    <span class="arrow">⬇</span>
+  </label>
+  <div class="uni-content">
+    <a href="https://www.uns.edu.ar/" target="_blank">Visitar sitio oficial</a>
+    <button class="fav-btn" data-nombre="Universidad Nacional del Sur" data-img="univercidaddelsur.webp" data-ubicacion="Bahía Blanca, Buenos Aires" data-link="https://www.uns.edu.ar/">⭐</button>
+    <ul>
+      <li>Ingeniería Química</li>
+      <li>Matemática</li>
+      <li>Ciencias Económicas</li>
+      <li>Física</li>
+      <li>Humanidades</li>
+    </ul>
+  </div>
+    </div>
+
+    <div class="uni-card">
+  <input type="checkbox" id="uni8">
+  <label class="uni-header" for="uni8">
+    <div class="info">
+      <img src="usm.webp" alt="UNSAM">
+      <div>
+        <h3>Universidad Nacional de San Martín</h3>
+        <p>San Martín, Buenos Aires</p>
+      </div>
+    </div>
+    <span class="arrow">⬇</span>
+  </label>
+  <div class="uni-content">
+    <a href="https://www.unsam.edu.ar/" target="_blank">Visitar sitio oficial</a>
+    <button class="fav-btn" data-nombre="Universidad Nacional de San Martín" data-img="usm.webp" data-ubicacion="San Martín, Buenos Aires" data-link="https://www.unsam.edu.ar/">⭐</button>
+    <ul>
+      <li>Biotecnología</li>
+      <li>Ciencias Sociales</li>
+      <li>Educación</li>
+      <li>Diseño Industrial</li>
+      <li>Ingeniería Ambiental</li>
+    </ul>
+  </div>
+    </div>
+
+    <div class="uni-card">
+  <input type="checkbox" id="uni9">
+  <label class="uni-header" for="uni9">
+    <div class="info">
+      <img src="utn30.png" alt="UTN">
+      <div>
+        <h3>Universidad Tecnológica Nacional (UTN)</h3>
+        <p>Varias sedes en todo el país</p>
+      </div>
+    </div>
+    <span class="arrow">⬇</span>
+  </label>
+  <div class="uni-content">
+    <a href="https://www.utn.edu.ar/" target="_blank">Visitar sitio oficial</a>
+    <button class="fav-btn" data-nombre="Universidad Tecnológica Nacional" data-img="utn30.png" data-ubicacion="Sedes en todo el país" data-link="https://www.utn.edu.ar/">⭐</button>
+    <ul>
+      <li>Ingeniería Mecánica</li>
+      <li>Ingeniería Electrónica</li>
+      <li>Ingeniería Civil</li>
+      <li>Ingeniería Industrial</li>
+      <li>Ingeniería Química</li>
+    </ul>
+  </div>
+    </div>
+
+    <div class="uni-card">
+  <input type="checkbox" id="uni10">
+  <label class="uni-header" for="uni10">
+    <div class="info">
+      <img src="entrerios.png" alt="UADER">
+      <div>
+        <h3>Universidad Autónoma de Entre Ríos (UADER)</h3>
+        <p>Entre Ríos</p>
+      </div>
+    </div>
+    <span class="arrow">⬇</span>
+  </label>
+  <div class="uni-content">
+    <a href="https://www.uader.edu.ar/" target="_blank">Visitar sitio oficial</a>
+    <button class="fav-btn" data-nombre="Universidad Autónoma de Entre Ríos" data-img="entrerios.png" data-ubicacion="Entre Ríos" data-link="https://www.uader.edu.ar/">⭐</button>
+    <ul>
+      <li>Educación</li>
+      <li>Psicología</li>
+      <li>Derecho</li>
+      <li>Contador Público</li>
+      <li>Comunicación Social</li>
+    </ul>
+  </div>
+    </div>
+  </section>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    const closeBtn = document.getElementById('close-btn');
+
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      sidebar.classList.remove('active');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
+        sidebar.classList.remove('active');
+      }
+    });
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const busqueda = localStorage.getItem("busqueda");
+      const uniCards = document.querySelectorAll(".uni-card");
+
+      if (busqueda) {
+        const query = busqueda.toLowerCase();
+        uniCards.forEach(card => {
+          const nombre = card.querySelector("h3")?.textContent.toLowerCase() || "";
+          const ubicacion = card.querySelector("p")?.textContent.toLowerCase() || "";
+          const carreras = Array.from(card.querySelectorAll("li")).map(li => li.textContent.toLowerCase());
+
+          const coincide = 
+            nombre.includes(query) ||
+            ubicacion.includes(query) ||
+            carreras.some(c => c.includes(query));
+
+          card.style.display = coincide ? "block" : "none";
+        });
+        localStorage.removeItem("busqueda");
+      }
+   });
+  </script>
+</body>
+</html>

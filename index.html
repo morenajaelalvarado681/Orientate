@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Descubrí tu camino</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav id="sidebar">
+    <div class="sidebar-header">
+      <h3>Menú</h3>
+      <span id="close-btn">&times;</span>
+    </div>
+    <ul>
+      <li><a href="#">Inicio</a></li>
+      <li><a href="recomendados.html">Recomendados</a></li>
+      <li><a href="masinformacion.html">Favoritos</a></li>
+    </ul>
+  </nav>
+  <header>
+    <div class="top-bar">
+      <div class="left">
+        <button id="menu-btn">☰</button>
+        <div class="logo">
+          <img src="logo.png" alt="Logo">
+        </div>
+      </div>
+      
+      <div class="search">
+        <input type="text" id="searchBar" placeholder="Buscar universidad o carrera...">
+        <button id="searchBtn">🔍</button>
+      </div>
+
+      </div>
+    </div>
+    <div class="blue-bar"></div>
+  </header>
+  <section class="banner">
+    <div class="banner-text">
+      <h2>Descubrí tu camino</h2>
+      <p>La universidad que buscás, en un solo lugar</p>
+    </div>
+    <div class="banner-img">
+      <img src="chicosuni.jpeg" alt="Estudiantes">
+    </div>
+  </section>
+  <section class="uni-buttons">
+    <div class="uni-box">
+      <span>UBA</span>
+      <a href="https://www.uba.ar/" class="btn">Login</a>
+    </div>
+    <div class="uni-box">
+      <span>UNC</span>
+      <a href="https://www.unc.edu.ar/" class="btn">Login</a>
+    </div>
+  </section>
+  <section class="logos">
+    <img src="uba.png" alt="UBA">
+    <img src="unilaplata.png" alt="UNLP">
+    <img src="uade.png" alt="UADE">
+    <img src="unisanma.png" alt="UNSAM">
+    <img src="unidelsur.png" alt="UNDS">
+  </section>
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    const closeBtn = document.getElementById('close-btn');
+
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      sidebar.classList.remove('active');
+    });
+    document.addEventListener('click', (e) => {
+      if (!sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
+        sidebar.classList.remove('active');
+      }
+    });
+  </script>
+  <script>
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      const query = document.getElementById("searchBar").value.trim();
+      if (query) {
+        localStorage.setItem("busqueda", query);
+        window.location.href = "recomendados.html";
+      }
+    });
+    document.getElementById("searchBar").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        document.getElementById("searchBtn").click();
+      }
+    });
+  </script>
+
+</body>
+</html>
